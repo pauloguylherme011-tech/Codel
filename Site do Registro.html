@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Pessoas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fc;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start; 
+      align-items: center; 
+      height: 100vh;
+      padding-top: 20px;
+    }
+    .logo {
+      width: 300px;
+      display: block;
+      margin: 0 auto 20px auto;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; color: #182C85; }
+    label { font-weight: bold; display: block; margin-top: 10px; }
+    input { width: 100%; padding: 8px; margin-top: 5px; }
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: #1F6F29;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+    <img src="logo.png" class="logo">
+
+  <form id="registroForm">
+    <h2>Registro de Pessoas</h2>
+    <label>Nome:</label><input type="text" id="nome" required>
+    <label>Número:</label><input type="text" id="numero" required>
+    <label>CPF:</label><input type="text" id="cpf" required>
+    <label>Chave Pix:</label><input type="text" id="pix" required>
+    <label>Produto:</label><input type="text" id="produto" required>
+    <label>Peso (kg/g):</label><input type="text" id="peso" required>
+    <button type="submit">Registrar</button>
+    <p id="mensagem"></p>
+  </form>
+
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbwcu7Xky_zcGjrZCLrlEtBaiUBJ69an124UE95ZiZXLtfwO5w0DNxNSNHCZ1B7-AGYK/exec";
+
+  const ID_FIXO = "Neusa Pimentel"; 
+
+  document.getElementById("registroForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const data = {
+      id: ID_FIXO,  
+      nome: document.getElementById("nome").value,
+      numero: document.getElementById("numero").value,
+      cpf: document.getElementById("cpf").value,
+      pix: document.getElementById("pix").value,
+      produto: document.getElementById("produto").value,
+      peso: document.getElementById("peso").value
+    };
+
+    fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify(data)
+    })
+    .then(res => res.text())
+    .then(res => {
+      document.getElementById("mensagem").textContent = "✅ Registro enviado com sucesso!";
+      document.getElementById("registroForm").reset();
+    })
+    .catch(err => {
+      document.getElementById("mensagem").textContent = "❌ Erro ao enviar o registro!";
+    });
+  });
+</script>
+
+</body>
+</html>
